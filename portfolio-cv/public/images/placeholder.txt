@@ -1,0 +1,2 @@
+# Placeholder images
+# Reemplazar con imágenes reales en producción
