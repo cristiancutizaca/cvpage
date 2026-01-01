@@ -1,0 +1,345 @@
+/* 
+  =====================================================================
+  MICROINTERACCIONES AVANZADAS Y EFECTOS ESPECIALES
+  =====================================================================
+*/
+
+/* Efecto de Tilt 3D Mejorado */
+.tilt-card {
+  perspective: 1000px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tilt-card:hover {
+  transform: rotateX(5deg) rotateY(5deg) translateZ(10px);
+  box-shadow: 0 20px 40px rgba(210, 123, 255, 0.3);
+}
+
+/* Efecto de Brillo Deslizante en Botones */
+.shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-effect::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  animation: shine 2s infinite;
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Efecto de Pulso en Bordes */
+.pulse-border {
+  position: relative;
+  border: 2px solid var(--color-glow);
+  animation: pulseBorder 2s ease-in-out infinite;
+}
+
+@keyframes pulseBorder {
+  0%, 100% {
+    box-shadow: 0 0 10px var(--color-glow);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--color-glow), 0 0 30px var(--color-accent);
+  }
+}
+
+/* Efecto de Línea Animada Horizontal */
+.animated-line {
+  position: relative;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-glow),
+    transparent
+  );
+  animation: lineMove 3s ease-in-out infinite;
+}
+
+@keyframes lineMove {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scaleX(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* Efecto de Partículas Flotantes */
+.floating-particles {
+  position: relative;
+  overflow: hidden;
+}
+
+.floating-particles::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(2px 2px at 20px 30px, var(--color-glow), rgba(210, 123, 255, 0)),
+    radial-gradient(2px 2px at 60px 70px, var(--color-accent), rgba(152, 83, 190, 0)),
+    radial-gradient(1px 1px at 50px 50px, var(--color-glow), rgba(210, 123, 255, 0)),
+    radial-gradient(1px 1px at 130px 80px, var(--color-accent), rgba(152, 83, 190, 0)),
+    radial-gradient(2px 2px at 90px 10px, var(--color-glow), rgba(210, 123, 255, 0));
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  animation: float 20s linear infinite;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(200px, 200px);
+  }
+}
+
+/* Efecto de Destello en Texto */
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-glow),
+    var(--color-accent),
+    var(--color-glow)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmerText 3s linear infinite;
+}
+
+@keyframes shimmerText {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+/* Efecto de Zoom Suave en Hover */
+.zoom-hover {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.zoom-hover:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+/* Efecto de Rotación Suave */
+.rotate-hover {
+  transition: transform 0.3s ease;
+}
+
+.rotate-hover:hover {
+  transform: rotate(2deg);
+}
+
+/* Efecto de Deslizamiento Lateral */
+.slide-hover {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.slide-hover::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-glow), var(--color-accent));
+  transition: width 0.3s ease;
+}
+
+.slide-hover:hover::after {
+  width: 100%;
+}
+
+/* Efecto de Sombra Dinámica */
+.dynamic-shadow {
+  box-shadow: 0 4px 15px rgba(210, 123, 255, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.dynamic-shadow:hover {
+  box-shadow: 0 8px 30px rgba(210, 123, 255, 0.3), 0 0 20px rgba(152, 83, 190, 0.2);
+}
+
+/* Efecto de Expansión de Fondo */
+.expand-bg:hover {
+  background-size: 110% 110%;
+}
+
+/* Efecto de Cambio de Color Gradual */
+.color-shift {
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-glow));
+  background-size: 200% 200%;
+  animation: colorShift 4s ease infinite;
+}
+
+@keyframes colorShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Efecto de Borde Gradiente Animado */
+.gradient-border {
+  position: relative;
+  background: var(--color-bg);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, var(--color-glow), var(--color-accent), var(--color-glow));
+  border-radius: inherit;
+  z-index: -1;
+  animation: rotateBorder 3s linear infinite;
+}
+
+@keyframes rotateBorder {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+/* Efecto de Entrada Escalonada */
+.stagger-enter {
+  animation: staggerEnter 0.6s ease-out forwards;
+}
+
+@keyframes staggerEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Efecto de Salida Escalonada */
+.stagger-exit {
+  animation: staggerExit 0.6s ease-out forwards;
+}
+
+@keyframes staggerExit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+/* Efecto de Rebote */
+.bounce-in {
+  animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Efecto de Desvanecimiento Cruzado */
+.fade-cross {
+  animation: fadeCross 0.6s ease-out;
+}
+
+@keyframes fadeCross {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Respeto a preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card,
+  .shine-effect,
+  .pulse-border,
+  .animated-line,
+  .floating-particles,
+  .text-shimmer,
+  .zoom-hover,
+  .rotate-hover,
+  .slide-hover,
+  .dynamic-shadow,
+  .expand-bg,
+  .color-shift,
+  .gradient-border,
+  .stagger-enter,
+  .stagger-exit,
+  .bounce-in,
+  .fade-cross {
+    animation: none !important;
+    transition: none !important;
+  }
+}

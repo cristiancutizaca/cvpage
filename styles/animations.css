@@ -1,0 +1,313 @@
+/* 
+  =====================================================================
+  MICROINTERACCIONES Y ANIMACIONES AVANZADAS
+  =====================================================================
+*/
+
+/* Efecto de entrada suave para elementos */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Efecto de escala suave */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Efecto de glow intenso */
+@keyframes glowIntense {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(210, 123, 255, 0.3), 0 0 10px rgba(152, 83, 190, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(210, 123, 255, 0.6), 0 0 30px rgba(152, 83, 190, 0.4);
+  }
+}
+
+/* Efecto de brillo en texto */
+@keyframes textGlow {
+  0%, 100% {
+    text-shadow: 0 0 5px rgba(210, 123, 255, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 10px rgba(210, 123, 255, 0.8), 0 0 20px rgba(152, 83, 190, 0.6);
+  }
+}
+
+/* Efecto de rotación suave */
+@keyframes softRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Efecto de ondulación */
+@keyframes wave {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-10px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Efecto de parpadeo suave */
+@keyframes softBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Efecto de línea de subrayado animada */
+@keyframes underlineExpand {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Efecto de aparición suave (fade-up) */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Efecto de aparición suave (fade-in) */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Clases de utilidad para animaciones */
+.animate-slide-in-up {
+  animation: slideInUp 0.6s ease-out;
+}
+
+.animate-slide-in-down {
+  animation: slideInDown 0.6s ease-out;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.6s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.6s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.6s ease-out;
+}
+
+.animate-glow-intense {
+  animation: glowIntense 2s ease-in-out infinite;
+}
+
+.animate-text-glow {
+  animation: textGlow 2s ease-in-out infinite;
+}
+
+.animate-soft-rotate {
+  animation: softRotate 20s linear infinite;
+}
+
+.animate-wave {
+  animation: wave 2s ease-in-out infinite;
+}
+
+.animate-soft-blink {
+  animation: softBlink 3s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Efecto hover para botones */
+.btn-hover-glow {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-hover-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(210, 123, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-hover-glow:hover::before {
+  left: 100%;
+}
+
+/* Efecto de borde animado */
+.border-animate {
+  position: relative;
+  background-image: linear-gradient(var(--color-bg), var(--color-bg)), 
+                    linear-gradient(90deg, var(--color-glow), var(--color-accent));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border: 2px solid transparent;
+  animation: borderRotate 3s linear infinite;
+}
+
+@keyframes borderRotate {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+/* Efecto de resplandor de fondo */
+.glow-background {
+  position: relative;
+  background: var(--color-bg);
+}
+
+.glow-background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(210, 123, 255, 0.1), transparent);
+  animation: glowPulse 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* Efecto de transición suave para cambios de color */
+.color-transition {
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Efecto de sombra animada */
+.shadow-animate {
+  animation: shadowPulse 2s ease-in-out infinite;
+}
+
+@keyframes shadowPulse {
+  0%, 100% {
+    box-shadow: 0 4px 15px rgba(210, 123, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 4px 25px rgba(210, 123, 255, 0.4);
+  }
+}
+
+/* Animación de entrada para chips */
+.chip-enter {
+  animation: slideInUp 0.4s ease-out;
+}
+
+/* Animación de escala para chips en hover */
+.chip-hover {
+  transition: all 0.3s ease;
+}
+
+.chip-hover:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(210, 123, 255, 0.4);
+}
+
+/* Respeto a preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
