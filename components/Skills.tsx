@@ -1,109 +1,103 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 
-interface SkillCategory {
-  name: string;
-  skills: string[];
-}
-
-const skillsData: SkillCategory[] = [
+const skillGroups = [
   {
-    name: "Frontend",
-    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "HTML/CSS"],
+    category: "Frontend",
+    icon: "🎨",
+    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
   },
   {
-    name: "Backend",
-    skills: ["NestJS", "Node.js", "PostgreSQL", "TypeORM", "Express", "REST APIs"],
+    category: "Backend",
+    icon: "⚙️",
+    skills: ["NestJS", "Node.js", "REST APIs", "GraphQL", "JWT Auth"],
   },
   {
-    name: "DevOps / Infra",
-    skills: ["Docker", "DigitalOcean", "Linux", "GitHub Actions", "Git", "Nginx"],
+    category: "Base de Datos",
+    icon: "🗄️",
+    skills: ["PostgreSQL", "TypeORM", "SQL", "Redis"],
   },
   {
-    name: "Otros",
-    skills: ["Figma (Básico)", "MongoDB", "Redis", "GraphQL", "Jest", "Prisma"],
+    category: "DevOps & Tools",
+    icon: "🚀",
+    skills: ["Docker", "Git", "Linux", "CI/CD", "Swagger"],
   },
 ];
 
 export default function Skills() {
-  const [isVisible, setIsVisible] = useState(false);
-  const [visibleSkills, setVisibleSkills] = useState<{ [key: string]: boolean }>({});
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    const element = document.getElementById("skills");
-    if (element) observer.observe(element);
-
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (isVisible) {
-      skillsData.forEach((category, idx) => {
-        setTimeout(() => {
-          setVisibleSkills((prev) => ({
-            ...prev,
-            [category.name]: true,
-          }));
-        }, idx * 100);
-      });
-    }
-  }, [isVisible]);
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
-    <section id="skills" className="relative z-10 py-20 md:py-32">
+    <section ref={ref} id="skills" className="relative z-10 py-24 md:py-36">
       <div className="container">
-        <h2 className="text-4xl md:text-5xl font-bold mb-12 text-center">
-          <span className="bg-gradient-to-r from-space-glow to-space-accent bg-clip-text text-transparent">
-            Skills
-          </span>
-        </h2>
+        {/* Header */}
+        <motion.div
+          className="text-center mb-16 space-y-4"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+        >
+          <p className="text-space-glow/70 text-sm font-semibold tracking-widest uppercase">
+            Mi stack técnico
+          </p>
+          <h2 className="text-4xl md:text-5xl font-display font-bold">
+            <span className="bg-gradient-to-r from-space-glow to-space-accent bg-clip-text text-transparent">
+              Habilidades
+            </span>
+          </h2>
+          <div className="w-16 h-0.5 bg-gradient-to-r from-space-glow to-space-accent mx-auto rounded-full" />
+        </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {skillsData.map((category) => (
-            <div
-              key={category.name}
-              className={`transform transition-all duration-700 ${
-                visibleSkills[category.name]
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-10"
-              }`}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {skillGroups.map((group, groupIdx) => (
+            <motion.div
+              key={group.category}
+              className="relative p-5 rounded-2xl border border-space-detail/30 bg-space-panel/20 overflow-hidden group"
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: groupIdx * 0.1, type: "spring", stiffness: 70 }}
+              whileHover={{
+                borderColor: "rgba(210,123,255,0.4)",
+                backgroundColor: "rgba(70,30,79,0.3)",
+                y: -4,
+                boxShadow: "0 16px 48px rgba(210,123,255,0.1)",
+              }}
             >
-              <div className="p-6 rounded-lg border border-space-detail/50 bg-space-panel/30 hover:bg-space-panel/50 hover:border-space-glow transition-all duration-300">
-                <h3 className="text-xl font-bold text-space-glow mb-4">
-                  {category.name}
-                </h3>
+              <motion.div
+                className="absolute top-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100"
+                style={{ background: "linear-gradient(90deg, transparent, rgba(210,123,255,0.5), transparent)" }}
+                transition={{ duration: 0.3 }}
+              />
 
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill, idx) => (
-                    <span
-                      key={skill}
-                      className={`px-4 py-2 rounded-lg border border-space-detail/50 bg-space-bg/50 text-space-detail hover:text-space-glow hover:border-space-glow hover:bg-space-panel/50 font-medium text-sm transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-space-glow/20 ${
-                        visibleSkills[category.name]
-                          ? "opacity-100 translate-y-0"
-                          : "opacity-0 translate-y-2"
-                      }`}
-                      style={{
-                        transitionDelay: visibleSkills[category.name]
-                          ? `${idx * 50}ms`
-                          : "0ms",
-                      }}
-                    >
+              {/* Icon + title */}
+              <div className="mb-4">
+                <span className="text-2xl mb-2 block">{group.icon}</span>
+                <h3 className="text-sm font-bold text-space-foreground/80 uppercase tracking-wider">
+                  {group.category}
+                </h3>
+              </div>
+
+              {/* Skills list */}
+              <div className="space-y-2">
+                {group.skills.map((skill, skillIdx) => (
+                  <motion.div
+                    key={skill}
+                    className="flex items-center gap-2"
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={isInView ? { opacity: 1, x: 0 } : {}}
+                    transition={{ delay: groupIdx * 0.1 + skillIdx * 0.05 + 0.2 }}
+                  >
+                    <div className="w-1 h-1 rounded-full bg-space-glow/60 flex-shrink-0" />
+                    <span className="text-sm text-space-muted group-hover:text-space-detail transition-colors">
                       {skill}
                     </span>
-                  ))}
-                </div>
+                  </motion.div>
+                ))}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
